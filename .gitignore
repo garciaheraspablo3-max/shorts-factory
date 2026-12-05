@@ -1,0 +1,11 @@
+node_modules/
+out/
+dist/
+.remotion/
+public/clips/
+public/sfx/
+public/audio/
+*.log
+.DS_Store
+Thumbs.db
+tmp/

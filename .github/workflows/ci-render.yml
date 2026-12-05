@@ -1,0 +1,46 @@
+name: Shorts Factory CI & Render Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-and-render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Render test Short (1080x1920 @ 60fps)
+        run: npm run render:test
+
+      - name: Upload test render artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-short-render
+          path: |
+            out/test-short.mp4
+            out/preview-hook.png
+            out/preview-impact.png
+          retention-days: 7
