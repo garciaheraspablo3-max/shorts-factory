@@ -1,0 +1,60 @@
+import { ChannelProfileSchema, type ChannelProfile } from './types';
+
+export const GTA_COMPARISONS_VOICE_PROFILE: ChannelProfile = ChannelProfileSchema.parse({
+  id: 'gta-comparisons-voice',
+  name: 'GTA COMPARISONS VOICE',
+  driveOutputFolder: 'GTA COMPARISONS VOICE',
+  language: 'en',
+  topics: ['gta comparison', 'gta 4 vs gta 5', 'gta 5 vs gta 6', 'details comparison', 'gta physics'],
+  contentMode: 'comparison-voiced',
+  colors: {
+    primary: '#FFFFFF',
+    secondary: '#F1F5F9',
+    accent: '#FF3B5C',    // Pro gaming red
+    impact: '#FFE600',
+    badgeBg: 'rgba(11, 15, 25, 0.9)',
+    progressStart: '#FF3B5C',
+    progressEnd: '#FFE600',
+  },
+  typography: {
+    fontFamily: 'Poppins',
+    captionStyle: 'neon-pop',
+    maxWordsPerPage: 3,
+    uppercase: true,
+  },
+  narration: {
+    enabled: true,
+    provider: 'openai-tts',
+    voiceId: 'onyx',
+    voiceStyle: 'energetic-gaming',
+    speed: 1.05,
+    pitch: 0,
+  },
+  audio: {
+    musicTrack: 'audio/bg-beat.wav',
+    musicVolume: 0.35,
+    narrationVolume: 1.15,
+    duckingAmount: 0.72,
+    sfxVolume: 0.85,
+    muteOriginalGameplayAudio: false,
+  },
+  editing: {
+    personality: 'gameplay-pro',
+    preferredTransitions: ['zoom-in', 'whip-up', 'glitch', 'flash', 'zoom-out'],
+    cutFrequencySec: 2.3,
+    targetDurationSec: 32,
+    minDurationSec: 15,
+    maxDurationSec: 58,
+    zoomIntensity: 0.78,
+    allowShake: true,
+    allowGlitch: true,
+    allowFlash: true,
+    showProgressBar: true,
+  },
+  export: {
+    width: 1080,
+    height: 1920,
+    fps: 60,
+    crf: 18,
+  },
+});
